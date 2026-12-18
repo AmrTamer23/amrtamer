@@ -3,8 +3,8 @@ import cloudypedia from "@/assets/logos/cloudypedia.png";
 import learnu from "@/assets/logos/learnu.png";
 import pericare from "@/assets/logos/pericare.png";
 import hydex from "@/assets/logos/hydex.png";
-import brandria from "@/assets/logos/brandria.png";
 import kingBellFireCover from "@/assets/projects/king-bell-fire.png";
+import hydexCover from "@/assets/projects/hydex.webp";
 
 export const links = {
   email: "mailto:inquiries@amrtamer.dev",
@@ -58,15 +58,6 @@ export const roles: Role[] = [
     summary: "Shipped the Next.js marketing site in two weeks; 100+ vendor sign-ups before launch.",
     logo: hydex,
   },
-  {
-    company: "Brandria",
-    role: "Full-Stack Software Engineer",
-    dates: "04/2024 — 09/2024",
-    meta: "Cairo, Egypt",
-    summary:
-      "New Next.js site (+30% lead conversion); led Salamy.space’s frontend (10k+ monthly users).",
-    logo: brandria,
-  },
 ];
 
 const UFS = "https://j1i4xv0jcr.ufs.sh/f/d4e8EKT5K8CY";
@@ -112,6 +103,16 @@ export const projects: Project[] = [
     alt: "Pericare admin dashboard showing a nursing space detail page with a location map",
     summary:
       "Maternal and child health: a mobile API and an admin dashboard with headless commerce.",
+  },
+  {
+    slug: "hydex",
+    name: "Hydex",
+    category: "Marketing site",
+    stack: "Next.js, Tailwind CSS",
+    image: hydexCover,
+    alt: "Hydex homepage hero: “Your monthly pass to the city’s culture” over a looping video, with the navigation and a Download App button",
+    summary:
+      "The marketing site for a membership app for venues and experiences, shipped in two weeks; 100+ vendors signed up before launch.",
   },
   {
     slug: "anha-labs",
