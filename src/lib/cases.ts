@@ -1,5 +1,9 @@
 import type { ImageMetadata } from "astro";
 import { projects } from "@/lib/content";
+import hydexDiscover from "@/assets/projects/hydex-discover.webp";
+import hydexJoin from "@/assets/projects/hydex-join.webp";
+import hydexAmbassador from "@/assets/projects/hydex-ambassador.webp";
+import hydexMembership from "@/assets/projects/hydex-membership.webp";
 
 export type CaseStudy = {
   slug: string;
@@ -12,6 +16,8 @@ export type CaseStudy = {
   role: string;
   meta: { label: string; value: string }[];
   live?: { href: string; label: string };
+  /** Extra screens shown under the overview. */
+  gallery?: { image: ImageMetadata; alt: string }[];
   constraints: string[];
   decisions: string[];
   impact: string[];
@@ -28,6 +34,7 @@ const projectBySlug = (slug: string) => {
 const kbf = projectBySlug("king-bell-fire");
 const learnu = projectBySlug("learnu");
 const pericare = projectBySlug("pericare");
+const hydex = projectBySlug("hydex");
 const anha = projectBySlug("anha-labs");
 
 export const cases: CaseStudy[] = [
@@ -187,6 +194,74 @@ export const cases: CaseStudy[] = [
       "Firebase",
       "Shopify Webhooks",
       "RevenueCat Webhooks",
+    ],
+  },
+  {
+    slug: hydex.slug,
+    name: hydex.name,
+    category: hydex.category,
+    image: hydex.image,
+    alt: hydex.alt,
+    overview:
+      "The marketing site for Hydex, a membership app that opens up venues, courts, dining, and events. One site speaks to three audiences (members, ambassadors, and venue partners) and sends each to its own next step. Shipped in two weeks, ahead of the app’s launch.",
+    problem:
+      "Hydex needed venues on board before the app launched, and it had no public home: nowhere to explain the membership, the ambassador programme, or what a venue gains from partnering, and nowhere to collect their interest.",
+    role: "Frontend engineer for the marketing site: the homepage and its animated sections, the membership and contact pages, and the responsive layouts, built in Next.js.",
+    meta: [
+      { label: "Role", value: "Frontend Engineer" },
+      { label: "Timeline", value: "10/2024 — 05/2025 · Contract" },
+      { label: "Outcome", value: "100+ vendor sign-ups before launch" },
+    ],
+    live: { href: "https://hyde-x.com", label: "hyde-x.com" },
+    gallery: [
+      {
+        image: hydexDiscover,
+        alt: "“Discover what’s happening in your city”: a photo grid for nightlife, courts, dining, adventure, and culture",
+      },
+      {
+        image: hydexJoin,
+        alt: "“Join Hydex and unlock exclusivity”: three phone mockups of the app above four onboarding steps",
+      },
+      {
+        image: hydexAmbassador,
+        alt: "The ambassador section on a lime background: “Take the next step”, three benefits, and an Apply for Ambassador button",
+      },
+      {
+        image: hydexMembership,
+        alt: "The membership page: “Pick your experience”, with Free and Premium plan cards",
+      },
+    ],
+    constraints: [
+      "Two weeks to a live site, so vendor outreach could start before the app shipped.",
+      "Three audiences on one site: members, ambassadors, and venue partners each needed their own pitch and call to action.",
+      "A video hero and photo-led sections that still had to load quickly on a phone.",
+    ],
+    decisions: [
+      "One homepage with an anchored section per audience, plus dedicated membership and contact pages, so every campaign link lands on the right pitch.",
+      "Static Next.js pages served from a CDN: nothing to scale on launch day, and every page is cached at the edge.",
+      "Photography as AVIF and the hero video as WebM, delivered from a media CDN, to keep the look without the load time.",
+      "Lenis smooth scrolling with scroll-triggered reveals, and Radix primitives for the FAQ and plan toggle so they work from the keyboard.",
+    ],
+    impact: [
+      "Live in two weeks.",
+      "100+ vendors signed up before the app launched.",
+      "Membership pricing, the ambassador programme, and partner onboarding in one place; it is still Hydex’s public home.",
+    ],
+    lessons: [
+      "A tight deadline is easier to hit with a narrow scope: one clear pitch per audience beat a larger site that would have arrived after the app.",
+      "Heavy media is a product decision as much as a technical one; modern formats and a CDN let the site keep its video and photography.",
+    ],
+    stack: [
+      "TypeScript",
+      "Next.js",
+      "React",
+      "Tailwind CSS",
+      "Radix UI",
+      "Lenis",
+      "Lucide",
+      "AVIF + WebM media",
+      "CloudFront",
+      "Cloudflare",
     ],
   },
   {

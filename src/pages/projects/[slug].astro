@@ -21,10 +21,22 @@ interface Props {
 
 const { study, next } = Astro.props;
 const nextStack = projects.find((p) => p.slug === next.slug)?.stack;
-const lists = [
-  { title: "Constraints", items: study.constraints },
-  { title: "Decisions", items: study.decisions },
-  { title: "Impact", items: study.impact },
+// Each section pairs two related lists side by side, which keeps lines short.
+const groups = [
+  {
+    title: "Approach",
+    columns: [
+      { label: "Constraints", items: study.constraints },
+      { label: "Decisions", items: study.decisions },
+    ],
+  },
+  {
+    title: "Outcome",
+    columns: [
+      { label: "Impact", items: study.impact },
+      { label: "Lessons", items: study.lessons },
+    ],
+  },
 ];
 ---
 
@@ -82,53 +94,68 @@ const lists = [
       </div>
 
       <Section title="Overview">
-        <div class="flex flex-col gap-7" data-stagger>
+        <div class="grid gap-8 md:grid-cols-2 md:gap-12" data-stagger>
           <div class="flex flex-col gap-2.5">
             <h3 class="label text-sand!">The problem</h3>
-            <p class="text-base leading-[1.6] text-body md:text-lg">{study.problem}</p>
+            <p class="text-base leading-[1.65] text-body md:text-[17px]">{study.problem}</p>
           </div>
           <div class="flex flex-col gap-2.5">
             <h3 class="label text-sand!">My role</h3>
-            <p class="text-base leading-[1.6] text-body md:text-lg">{study.role}</p>
+            <p class="text-base leading-[1.65] text-body md:text-[17px]">{study.role}</p>
           </div>
+        </div>
+        <div class="mt-9 flex flex-col gap-3.5 border-t border-rule pt-[18px] md:mt-11" data-fade>
+          <h3 class="label">Stack</h3>
+          <ul class="flex flex-wrap gap-2">
+            {study.stack.map((tech) => (
+              <li class="rounded-full border border-rule px-3 py-1.5 text-sm text-body">{tech}</li>
+            ))}
+          </ul>
         </div>
       </Section>
 
       {
-        lists.map((list) => (
-          <Section title={list.title}>
-            <ol data-stagger>
-              {list.items.map((item, i) => (
-                <li class="grid grid-cols-[28px_minmax(0,1fr)] gap-4 border-t border-rule py-4">
-                  <span class="label pt-1">{String(i + 1).padStart(2, "0")}</span>
-                  <p class="text-[15px] leading-[1.55] text-body md:text-[17px]">{item}</p>
+        study.gallery && (
+          <section class="shell pt-14 md:pt-24" aria-label="Screens">
+            <ul class="grid gap-4 sm:grid-cols-2 md:gap-6">
+              {study.gallery.map((shot) => (
+                <li class="overflow-hidden rounded-md bg-stoa-2" data-media>
+                  <Image
+                    src={shot.image}
+                    alt={shot.alt}
+                    widths={[480, 720, 1080, 1440]}
+                    sizes="(min-width: 1440px) 668px, (min-width: 640px) calc(50vw - 2rem), calc(100vw - 2.5rem)"
+                    class="h-auto w-full will-change-transform"
+                    data-media-img
+                  />
                 </li>
               ))}
-            </ol>
+            </ul>
+          </section>
+        )
+      }
+
+      {
+        groups.map((group) => (
+          <Section title={group.title}>
+            <div class="grid gap-10 md:grid-cols-2 md:gap-12" data-stagger>
+              {group.columns.map((column) => (
+                <div>
+                  <h3 class="label pb-3.5 text-sand!">{column.label}</h3>
+                  <ol>
+                    {column.items.map((item, i) => (
+                      <li class="grid grid-cols-[24px_minmax(0,1fr)] gap-3 border-t border-rule py-3.5">
+                        <span class="label pt-1">{String(i + 1).padStart(2, "0")}</span>
+                        <p class="text-[15px] leading-[1.6] text-body md:text-base">{item}</p>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+              ))}
+            </div>
           </Section>
         ))
       }
-
-      <Section title="Stack">
-        <ul class="flex flex-wrap gap-2 border-t border-rule pt-[18px]" data-stagger>
-          {study.stack.map((tech) => (
-            <li class="rounded-full border border-rule px-3 py-1.5 text-sm text-body">{tech}</li>
-          ))}
-        </ul>
-      </Section>
-
-      <Section title="Lessons">
-        <ol data-stagger>
-          {
-            study.lessons.map((lesson, i) => (
-              <li class="grid grid-cols-[28px_minmax(0,1fr)] gap-4 border-t border-rule py-4">
-                <span class="label pt-1">{String(i + 1).padStart(2, "0")}</span>
-                <p class="text-[15px] leading-[1.55] text-body md:text-[17px]">{lesson}</p>
-              </li>
-            ))
-          }
-        </ol>
-      </Section>
 
       <Section title="Next">
         <a

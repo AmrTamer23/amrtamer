@@ -4,6 +4,7 @@ import learnu from "@/assets/logos/learnu.png";
 import pericare from "@/assets/logos/pericare.png";
 import hydex from "@/assets/logos/hydex.png";
 import kingBellFireCover from "@/assets/projects/king-bell-fire.png";
+import hydexCover from "@/assets/projects/hydex.webp";
 
 export const links = {
   email: "mailto:inquiries@amrtamer.dev",
@@ -102,6 +103,16 @@ export const projects: Project[] = [
     alt: "Pericare admin dashboard showing a nursing space detail page with a location map",
     summary:
       "Maternal and child health: a mobile API and an admin dashboard with headless commerce.",
+  },
+  {
+    slug: "hydex",
+    name: "Hydex",
+    category: "Marketing site",
+    stack: "Next.js, Tailwind CSS",
+    image: hydexCover,
+    alt: "Hydex homepage hero: “Your monthly pass to the city’s culture” over a looping video, with the navigation and a Download App button",
+    summary:
+      "The marketing site for a membership app for venues and experiences, shipped in two weeks; 100+ vendors signed up before launch.",
   },
   {
     slug: "anha-labs",
