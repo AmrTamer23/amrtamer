@@ -3,7 +3,6 @@ import cloudypedia from "@/assets/logos/cloudypedia.png";
 import learnu from "@/assets/logos/learnu.png";
 import pericare from "@/assets/logos/pericare.png";
 import hydex from "@/assets/logos/hydex.png";
-import brandria from "@/assets/logos/brandria.png";
 import kingBellFireCover from "@/assets/projects/king-bell-fire.png";
 
 export const links = {
@@ -57,15 +56,6 @@ export const roles: Role[] = [
     meta: "Contract",
     summary: "Shipped the Next.js marketing site in two weeks; 100+ vendor sign-ups before launch.",
     logo: hydex,
-  },
-  {
-    company: "Brandria",
-    role: "Full-Stack Software Engineer",
-    dates: "04/2024 — 09/2024",
-    meta: "Cairo, Egypt",
-    summary:
-      "New Next.js site (+30% lead conversion); led Salamy.space’s frontend (10k+ monthly users).",
-    logo: brandria,
   },
 ];
 
